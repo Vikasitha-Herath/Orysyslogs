@@ -322,57 +322,35 @@ const FieldServiceReport = ({ log, onClose }) => {
 
                     {/* ── PRINTABLE DATA VALUES ONLY ── */}
                     <div id="fsr-print-area" style={{position:'absolute',top:0,left:0,width:'100%',height:'100%'}}>
-
-                        {/* Row 1 — Customer / Ref No */}
                         <span style={pos(38.5, 56)}>{d.customer}</span>
                         <span style={pos(38.5, 148)}>{d.refNo}</span>
-
-                        {/* Row 2 — Contact Person / Date */}
                         <span style={pos(46.5, 56)}>{d.contactPerson}</span>
                         <span style={pos(46.5, 148)}>{d.date}</span>
-
-                        {/* Row 3 — Location / Job Type */}
                         <span style={pos(54.5, 56)}>{d.location}</span>
                         <span style={pos(54.5, 148)}>{d.jobType}</span>
-
-                        {/* Row 4 — Telephone / Engineer */}
                         <span style={pos(62.5, 56)}>{d.telephone}</span>
                         <span style={pos(62.5, 148)}>{d.engineer}</span>
-
-                        {/* Item table row */}
                         <span style={pos(80, 10)}>{d.item}</span>
                         <span style={pos(83, 10)} className="text-xs">{d.model}</span>
                         <span style={pos(80, 58)}>{d.serialNo}</span>
                         <span style={{...pos(79, 105), maxWidth:'90mm', whiteSpace:'pre-wrap'}}>{d.faultDesc}</span>
-
-                        {/* Engineer checkboxes */}
                         {d.engReturned  && <span style={pos(138, 14)}>X</span>}
                         {d.engInspected && <span style={pos(144, 14)}>X</span>}
                         {d.engWorkshop  && <span style={pos(150, 14)}>X</span>}
                         {d.engServiced  && <span style={pos(156, 14)}>X</span>}
-
-                        {/* Job Status checkboxes */}
                         {d.jobDiscontinued && <span style={pos(136, 135)}>X</span>}
                         {d.jobPending      && <span style={pos(142, 135)}>X</span>}
                         {d.jobOnloan       && <span style={pos(148, 135)}>X</span>}
                         {d.jobCompleted    && <span style={pos(154, 135)}>X</span>}
-
-                        {/* Remark */}
                         <span style={{...pos(168, 38), maxWidth:'160mm', whiteSpace:'pre-wrap'}}>{d.remark}</span>
-
-                        {/* Date / Time In / Time Out */}
                         <span style={pos(192, 14)}>{d.completedDate}</span>
                         <span style={pos(192, 65)}>{d.timeIn}</span>
                         <span style={pos(192, 118)}>{d.timeOut}</span>
-
-                        {/* Service rating */}
                         {d.svcExcellent    && <span style={pos(202, 33)}>X</span>}
                         {d.svcVeryGood     && <span style={pos(202, 63)}>X</span>}
                         {d.svcGood         && <span style={pos(202, 92)}>X</span>}
                         {d.svcSatisfactory && <span style={pos(202, 117)}>X</span>}
                         {d.svcPoor         && <span style={pos(202, 148)}>X</span>}
-
-                        {/* Customer Commence */}
                         <span style={{...pos(212, 10), maxWidth:'190mm', whiteSpace:'pre-wrap'}}>{d.customerCommence}</span>
                     </div>
                 </div>
@@ -528,7 +506,6 @@ const RepairSection = ({ role }) => {
     };
 
     // Keyboard left/right arrow navigation
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     useEffect(() => {
         const handleKey = (e) => {
             if (!selectedLog) return;
@@ -538,6 +515,7 @@ const RepairSection = ({ role }) => {
         };
         window.addEventListener('keydown', handleKey);
         return () => window.removeEventListener('keydown', handleKey);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [selectedLog, selectedIndex]);
 
     const renderSectionFields = (sectionId) => {
@@ -805,7 +783,6 @@ const RepairSection = ({ role }) => {
 
             {/* Table */}
             <div className="overflow-hidden bg-white shadow-2xl rounded-[3rem] border border-gray-100">
-                {/* Pagination Bar */}
                 <div className="px-6 py-3 bg-slate-50 border-b border-slate-100 flex items-center justify-between">
                     <span className="text-[10px] font-black text-slate-500 uppercase tracking-widest">
                         {loading ? '⏳ Loading...' : `Showing ${logs.length} of ${totalCount} records`}
@@ -887,7 +864,6 @@ const RepairSection = ({ role }) => {
                                     <p className="text-blue-600 font-bold mt-2 font-mono">Log ID: {selectedLog.oneZeroRef}</p>
                                 </div>
                                 <div className="flex items-center gap-3">
-                                    {/* Prev / Next navigation */}
                                     <div className="flex items-center gap-1 bg-gray-100 rounded-2xl p-1">
                                         <button type="button" onClick={() => goToLog(selectedIndex - 1)} disabled={selectedIndex <= 0}
                                             title="Previous log (← key)"
